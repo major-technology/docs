@@ -51,6 +51,8 @@ For connectors that support it, **Per-user** is the default when you add one, an
 
 A new **Custom API** connector starts as **Shared**. Only its OAuth2 **authorization code** grant supports per-user, so choosing that grant switches the new connector to **Per-user**, and choosing a different grant or auth method switches it back to **Shared**.
 
+A new **Custom MCP Server** connector also starts as **Shared**. Only OAuth supports per-user, because each user signs in to the MCP server themselves. Choosing **OAuth** as its auth switches the new connector to **Per-user**. Major rejects a new per-user Custom MCP connector that uses any other auth, such as none or a bearer token.
+
 With a per-user connector, Major gates on the user's own authorization: anyone who opens an app or runs an agent without a connected account is redirected to a `/connect` page to complete OAuth, then returned where they were. Because the connector acts as whoever is using it, each person only touches data they're entitled to. Users manage the accounts they've authorized from [Connected Accounts](/settings/connected-accounts).
 
 ### The connectors list
