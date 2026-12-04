@@ -160,6 +160,8 @@ Asks a person to choose in Slack. Requires the Major Slack integration.
 
 The output is `{ "choice": "<value>", "responded_by": "<user id>" }`, or `{ "choice": "<on_timeout value>", "timed_out": true }` on timeout. A `human_approval` has one outgoing edge, which should lead to a `router` that branches on `<node_id>.choice`. Only Major members with access to the workflow can answer.
 
+Once the approval is decided, the Slack message keeps its text and the buttons are replaced with the outcome: `Resolved: <choice> by @person`, or `Timed out — resolved as <choice>` when the timeout chose. The person is mentioned only if they've linked their Slack account to Major.
+
 ## end
 
 Finishes the run.
