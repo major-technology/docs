@@ -165,7 +165,7 @@ Every run is recorded in the workflow's run history with a per-node trace: statu
 
 Workflows use Slack for two kinds of approval. Both need the Major Slack integration installed for your organization.
 
-- A **`human_approval` node** is a step in the graph. It posts its message to a channel with one button per option, can send reminders, and waits for a click or its timeout. Point its single outgoing edge at a `router` that branches on `<node_id>.choice`. Only people who are Major members with access to the workflow can answer.
+- A **`human_approval` node** is a step in the graph. It posts its message to a channel with one button per option, can send reminders, and waits for a click or its timeout. After the decision, the message stays in the channel with the buttons replaced by who chose what (or that it timed out). Point its single outgoing edge at a `router` that branches on `<node_id>.choice`. Only people who are Major members with access to the workflow can answer.
 - An **`agent_call` `approval_channel`** routes that agent's [tool approval](/learn/agents/tool-permissions) requests to a Slack channel. Without one, approvals stay in the app. Use it when an agent has tools set to **Ask** and no one is watching the run.
 
 ## Sharing and access
