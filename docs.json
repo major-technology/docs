@@ -81,8 +81,7 @@
             "pages": [
               "learn/connectors/overview",
               "learn/connectors/resource-client",
-              "learn/connectors/proxy-fetch",
-              "learn/connectors/google-workspace-admin"
+              "learn/connectors/proxy-fetch"
             ]
           }
         ]
@@ -132,6 +131,7 @@
             "group": "Connectors",
             "pages": [
               "reference/connectors/overview",
+              "reference/connectors/google-workspace-admin",
               "reference/connectors/microsoft-sql-server"
             ]
           }
