@@ -104,6 +104,7 @@
           "settings/browser-controls",
           "settings/models",
           "settings/audit-log",
+          "settings/vulnerabilities",
           "settings/billing"
         ]
       },
