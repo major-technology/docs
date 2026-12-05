@@ -127,7 +127,13 @@
               "reference/cli/update"
             ]
           },
-          "reference/connectors"
+          {
+            "group": "Connectors",
+            "pages": [
+              "reference/connectors/overview",
+              "reference/connectors/microsoft-sql-server"
+            ]
+          }
         ]
       }
     ],
@@ -363,6 +369,10 @@
     {
       "source": "/cli/update",
       "destination": "/reference/cli/update"
+    },
+    {
+      "source": "/reference/connectors",
+      "destination": "/reference/connectors/overview"
     }
   ]
 }

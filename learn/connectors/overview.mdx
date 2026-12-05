@@ -3,7 +3,7 @@ title: "Overview"
 description: "How connectors give apps, agents, and workflows secure access to your data."
 ---
 
-Connectors are the databases, APIs, SaaS tools, and storage services that your apps, agents, skills, and workflows use. You configure a connector once, and Major holds its credentials and proxies every call, so secrets never appear in your code or your prompts. For the full list of supported connectors, see the [connector reference](/reference/connectors).
+Connectors are the databases, APIs, SaaS tools, and storage services that your apps, agents, skills, and workflows use. You configure a connector once, and Major holds its credentials and proxies every call, so secrets never appear in your code or your prompts. For the full list of supported connectors, see the [connector reference](/reference/connectors/overview).
 
 - **Secure Flow**: Your app connects to the Major API, which proxies requests to your actual connectors.
 - **Authentication**: Powered by a `MAJOR_JWT_TOKEN` issued to your session. This token contains your user scopes, ensuring the client can only access what you're permitted to access.
@@ -45,7 +45,7 @@ The same applies to the `/connect` links agents and apps send you: the link is s
 When you configure a connector, you choose how it authenticates:
 
 - **Shared** - one set of credentials for everyone. The person setting up the connector provides them, and every app user and agent run uses that same account. Best for system-owned resources like a production database.
-- **Per-user** - each person authorizes their own account (for example, their own Google Calendar) instead of a shared login. Only some connectors - typically OAuth services - support this. The [connector reference](/reference/connectors) lists which ones do.
+- **Per-user** - each person authorizes their own account (for example, their own Google Calendar) instead of a shared login. Only some connectors - typically OAuth services - support this. The [connector reference](/reference/connectors/overview) lists which ones do.
 
 For connectors that support it, **Per-user** is the default when you add one, and Shared is under **Advanced**. A per-user connector is named after its service (for example, "Gmail"), not after the person who created it.
 
@@ -130,4 +130,4 @@ Ordinary use of your data is never blocked by this check, however broad or destr
 
 {/* DOCS-UPDATER: please verify — per mono-builder#2855 the screen adds one model round trip per call (p50 ~150ms, p95 ~1s); decide whether to mention the added latency publicly. */}
 
-Don't see the connector you need? Use [Custom API, GraphQL, or custom MCP](/reference/connectors) connectors, or click **Request it** in the Add Connector dialog to submit a request.
+Don't see the connector you need? Use [Custom API, GraphQL, or custom MCP](/reference/connectors/overview) connectors, or click **Request it** in the Add Connector dialog to submit a request.
