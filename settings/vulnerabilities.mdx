@@ -1,0 +1,56 @@
+---
+title: "Vulnerabilities"
+description: "See known vulnerabilities in your apps' dependencies and let Major fix them for you."
+---
+
+Major checks the dependencies of your deployed apps against the [OSV](https://osv.dev) npm advisories and shows what it finds. On Team and Enterprise plans, **autofix** also updates vulnerable dependencies for you and deploys the fix.
+
+## Where to see vulnerabilities
+
+| Where | What it shows | Who can see it |
+| --- | --- | --- |
+| **Apps > Security** | Every known vulnerability in your organization's live apps, grouped by app, with filters for app and severity. Once there are autofix runs, an **Autofix runs** tab lists them too. | Admins |
+| An app's **Security** tab | The vulnerable packages in that app's live version and the updates that fix them, plus that app's autofix runs. | People who can open the app |
+| **Settings > Vulnerabilities** | The OSV database in use, the autofix switch, and the severities autofix fixes. | Admins on a Team or Enterprise plan |
+
+{/* DOCS-UPDATER: please verify — who can see an app's Security tab wasn't confirmed from the diff; the org-wide Security page is gated on organization:admin. */}
+
+Findings reflect each app's live version. **Fix all** on the Security page, or **Fix with AI** on a package, opens an edit session that updates the vulnerable packages for you to review and deploy.
+
+## Autofix
+
+Autofix is on by default for organizations on a Team or Enterprise plan, and fixes **critical** and **high** vulnerabilities. Organizations on a free trial or the Free plan don't get autofix.
+
+To change it, an admin opens **Settings > Vulnerabilities**:
+
+- **Autofix** turns it on or off. When you turn it off, runs in progress finish and no new runs start.
+- **Severities to fix** picks which severities autofix fixes. It's shown only while autofix is on. Vulnerabilities without a published severity are never fixed automatically.
+
+### What a run does
+
+After a scan finds a vulnerability with a published fix at one of your chosen severities, Major starts a run for that app. No AI is used in a run:
+
+1. Major starts from the app's **live version**, not from main.
+2. It raises each vulnerable package to the highest fixed version on the package's current major version. It never moves a package to a new major version.
+3. It installs and builds the app in an isolated sandbox.
+4. It checks that only the targeted packages changed, then deploys the fix as the person who last deployed the app.
+5. It applies the same update to main. Changes on main that weren't published stay unpublished.
+
+Major commits the fix to a branch named `autofix/<run id>` before deploying it. If your repository runs CI on every push, CI runs on that branch.
+
+Autofix works only on apps that use pnpm.
+
+{/* DOCS-UPDATER: please verify — mono-builder#3117 says a run whose merge into main conflicts still ends Deployed, keeps the branch, and its reason says to merge it. Confirm this still holds after #3296 before documenting it. */}
+
+### Run statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Running** | Major is working on the fix. |
+| **Deployed** | The fix is live. |
+| **Needs fix** | Major couldn't fix it safely, so the live app is unchanged. For example, every fix needs a new major version, the install or build failed, the deploy failed, or the last deployer can no longer edit the app. The run shows the reason. |
+| **Cancelled** | The run is no longer needed. For example, the app was deleted or redeployed, autofix was turned off, or nothing was left to fix. Cancelled runs are hidden unless you filter for them. |
+
+An app with a run that needs a fix shows **Needs security fix** on its card in the apps list, and the **Security** item in the sidebar counts these runs. Click **Fix with AI** on the run to open an edit session that names the packages and why Major stopped. The session is saved on the run, so the button then becomes **Open session** and reopens the same one.
+
+When a new version of the app goes live, Major cancels its runs that need a fix. If the new version is still vulnerable, it gets a new run.
