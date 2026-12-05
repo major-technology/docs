@@ -47,6 +47,7 @@
               "learn/agents/overview",
               "learn/agents/models",
               "learn/agents/tool-permissions",
+              "learn/agents/browser",
               "learn/agents/external-channels",
               "learn/agents/access"
             ]
@@ -99,7 +100,9 @@
         "pages": [
           "settings/members-and-roles",
           "settings/connected-accounts",
+          "settings/github-app",
           "settings/tool-permissions",
+          "settings/browser-controls",
           "settings/models",
           "settings/audit-log",
           "settings/billing"
@@ -125,7 +128,13 @@
               "reference/cli/update"
             ]
           },
-          "reference/connectors"
+          {
+            "group": "Connectors",
+            "pages": [
+              "reference/connectors/overview",
+              "reference/connectors/microsoft-sql-server"
+            ]
+          }
         ]
       }
     ],
@@ -361,6 +370,10 @@
     {
       "source": "/cli/update",
       "destination": "/reference/cli/update"
+    },
+    {
+      "source": "/reference/connectors",
+      "destination": "/reference/connectors/overview"
     }
   ]
 }
