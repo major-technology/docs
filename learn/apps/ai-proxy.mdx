@@ -136,6 +136,17 @@ Only these endpoints are available. Requests to any other path are rejected.
 
 Not supported: embeddings, video generation, file uploads, the OpenAI Assistants API, and Gemini cached contents, tuning, and the Live API.
 
+## Track an app's AI spend
+
+The deployed app's **Usage** tab has an **AI usage** section for the date range you pick at the top of the tab:
+{/* DOCS-UPDATER: please verify — mono-builder#3309 adds this section to the deployed app's live page Usage tab; confirm how users reach that tab. */}
+
+- **AI spend**, **Model calls**, and **Tokens** (input and output, across every model) for the period.
+- If the app has a monthly limit, a meter with this month's spend against the limit and the date it resets.
+- **Spend by model**, the credits each model used in the period.
+
+Once the app reaches its monthly limit, the section shows a warning: its model calls fail until the limit resets or someone raises it. Use **Set a limit** or **Change limit** to open the app's settings. If the proxy is off for the app, the section links to the settings where you can turn it on.
+
 ## Spending limits and errors
 
 Each request is checked before it reaches the provider:
