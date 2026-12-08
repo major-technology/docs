@@ -9,7 +9,7 @@ Deployments are triggered from the editor toolbar. Each deployment is tied to a 
 
 ## Publish
 
-The **Publish** button in the editor toolbar gives you a single place to deploy your app, set a custom URL slug, toggle public access, and get AI help with deployment errors.
+The **Publish** button in the editor toolbar gives you a single place to deploy your app, choose its URL, toggle public access, and get AI help with deployment errors.
 
 When your app is published, a **Copy link** button appears, allowing you to quickly copy your deployment URL to share with users.
 
@@ -47,7 +47,9 @@ When a user visits a private app while logged out, Major redirects them to sign 
 
 ## Custom URL Slugs
 
-When deploying for the first time, you can choose a custom subdomain for your app (e.g., `my-app.apps.prod.major.build`). Existing apps can update their URL slug in application settings.
+When deploying for the first time, you choose your app's address: a `usemajor.dev` subdomain (e.g., `my-app.usemajor.dev`) or a subdomain on one of your organization's [custom domains](/learn/apps/domains). The slug you pick on first deploy can't be edited afterwards.
+
+To change an existing app's address, open its URL settings in the **Publish** panel, add the new subdomain, then remove the old one. An app's older `<slug>.apps.prod.major.build` hostname redirects to its address.
 
 ## Per-User OAuth in Deployed Apps
 
