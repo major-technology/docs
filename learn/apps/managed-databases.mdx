@@ -11,6 +11,10 @@ Ask the AI assistant to provision a managed database, or click **Provision** in 
 
 When the AI assistant provisions the database, it doesn't ask you to approve the step first. You need edit access to the app. [Migrations](#migrations) still ask for approval.
 
+## Storage
+
+A new managed database starts with 1 GiB of storage, and you don't need to size it. Major checks disk usage every hour. When a database's volume is at least 70% full, Major doubles it, and the database keeps running during the resize.
+
 ## Inspecting Data
 
 Click **Browse tables and data** to explore your database:
