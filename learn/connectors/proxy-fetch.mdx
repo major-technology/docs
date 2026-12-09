@@ -42,7 +42,7 @@ const data = await res.json();
 | `resourceId` | Yes | The connector's id. |
 | `majorJwtToken` | Yes | The app's token. Use `process.env.MAJOR_JWT_TOKEN`. |
 | `getUserJwt` | No | Returns the signed-in user's token, so [per-user connectors](#per-user-connectors) act as that user. |
-| `timeoutMs` | No | Default request timeout. Maximum 60000. |
+| `timeoutMs` | No | Request timeout in milliseconds for every call. Defaults to 30000, maximum 60000. See [Raise the response size limit and timeout](#raise-the-response-size-limit-and-timeout). |
 | `fetch` | No | A custom `fetch` implementation. Defaults to `globalThis.fetch`. |
 
 <Warning>
@@ -82,10 +82,51 @@ In a Next.js app, import `createProxyFetch` from `@major-tech/resource-client/ne
 
 ## Headers and limits
 - **Don't set `Authorization`.** The proxy injects the connector's credentials and strips any `Authorization` you send.
-- These request headers are always stripped: `Authorization`, `Cookie`, `Host`, `Forwarded`, `X-Forwarded-*`, `X-Real-Ip`, and anything starting with `X-Major-` or `X-Pd-`. The exception is `X-Major-Timeout-Ms`, which sets the timeout for one request.
+- These request headers are always stripped: `Authorization`, `Cookie`, `Host`, `Forwarded`, `X-Forwarded-*`, `X-Real-Ip`, and anything starting with `X-Major-` or `X-Pd-`. The exceptions are `X-Major-Max-Response-Bytes` and `X-Major-Timeout-Ms`, which [set the limits for one request](#raise-the-response-size-limit-and-timeout).
 - The target URL must be one the connector allows, usually the service's API host.
 - The target must resolve to a public address. A request to a loopback, private, link-local, or other internal address, directly or through a redirect, fails with `403` and the error `destination_blocked`.
 - Redirects are followed for up to 10 hops. A redirect from `https` to `http` is refused.
 - The target URL must use `https` and must not name a port, not even `:443`. Requests to `http://` URLs or to any explicit port are refused.
 - When a redirect goes to a different host, Major sends only the `Accept`, `Accept-Encoding`, `Accept-Language`, and `User-Agent` headers on that hop, so the connector's credentials and any custom headers stay on the original host. A subdomain or a different port counts as a different host. A cross-host `307` or `308` redirect that would resend the request body is refused. Redirects that stay on the same host keep all headers.
-- Request and response bodies are limited to 50 MB. Timeouts are capped at 60 seconds.
+- Request bodies are limited to 50 MB.
+- Responses are limited to 10 MiB and requests time out after 30 seconds, unless you raise those limits.
+
+## Raise the response size limit and timeout
+
+Two request headers change the limits for a single request. Major reads them and doesn't forward them to the upstream API.
+
+| Header | Sets | Default | Maximum |
+| --- | --- | --- | --- |
+| `X-Major-Max-Response-Bytes` | The largest response Major returns, in bytes. | 10 MiB (`10485760`) | 50 MiB (`52428800`) |
+| `X-Major-Timeout-Ms` | How long Major waits for the upstream API, in milliseconds. | `30000` (30 seconds) | `60000` (60 seconds) |
+
+A value above the maximum is lowered to the maximum.
+
+To accept a larger response, such as an export or a file download, set `X-Major-Max-Response-Bytes` on that request:
+
+```typescript
+const res = await proxyFetch("https://api.example.com/v1/exports/123", {
+  headers: { "X-Major-Max-Response-Bytes": String(50 * 1024 * 1024) },
+});
+```
+
+`createProxyFetch` has no option for the response limit. When an SDK makes the requests, wrap the proxy fetch so every request carries the header, and give the SDK the wrapper:
+
+```typescript
+const largeResponseFetch: typeof fetch = (input, init) => {
+  const headers = new Headers(
+    init?.headers ?? (input instanceof Request ? input.headers : undefined),
+  );
+  headers.set("X-Major-Max-Response-Bytes", String(50 * 1024 * 1024));
+
+  return proxyFetch(input, { ...init, headers });
+};
+
+const stripe = new Stripe("sk_unused_proxy_injects_real_key", {
+  httpClient: Stripe.createFetchHttpClient(largeResponseFetch),
+});
+```
+
+The timeout works the same way: set `X-Major-Timeout-Ms` on one request, or pass `timeoutMs` to `createProxyFetch` to apply it to every request. A header on the request takes precedence over `timeoutMs`.
+
+If a response can be larger than 50 MiB, page through the upstream API or narrow the request.
