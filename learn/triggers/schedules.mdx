@@ -58,6 +58,10 @@ A new or changed schedule starts firing only after you **publish** the workflow.
 
 Scheduled runs use the published version and run as the person who last published the workflow, so agents and app calls use that person's access.
 
+## When a scheduled run starts
+
+So that schedules set for the same time don't all start at once, each trigger waits a fixed offset of up to 30 seconds after its scheduled time before the run starts. The offset is the same on every run, so a given schedule always starts at the same point after the minute. For example, a `0 9 * * *` schedule might always start around 9:00:12. Run history still records the scheduled time.
+
 ## Approvals in unattended runs
 
 A scheduled run usually has no one watching it. If an agent in the workflow has tools set to **Ask** (see [Tool permissions](/learn/agents/tool-permissions)), set an `approval_channel` on its `agent_call` node to send those approval requests to a Slack channel. To have a person sign off on a step, add a `human_approval` node. See [Approvals in Slack](/learn/workflows/overview#approvals-in-slack).
