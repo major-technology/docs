@@ -48,6 +48,22 @@ Your organization has a wallet that holds available credits. Credits are spent d
 
 Each deployed app is metered hourly, priced from its CPU and memory limits, and charged only for the minutes its server was running in that hour. An always-on app pays for the full hour. An app that [stops when idle](/learn/apps/deploying#stop-when-idle) pays nothing for the time it's stopped, and a frontend-only app with no server isn't charged for app compute.
 
+### Managed Databases
+
+Each active [managed database](/learn/apps/managed-databases) is metered hourly. The hourly charge covers the database itself plus the storage allocated to it, so a database costs more as its volume grows. See [Pricing](/learn/apps/managed-databases#pricing).
+
+### App costs
+
+A deployed app's **Usage** tab has a **Costs** section with an estimate of what the app costs a month at its current size and pace:
+
+- **Compute**: the deployed app's CPU and memory, running all month. For an app that [stops when idle](/learn/apps/deploying#stop-when-idle), this is the most it can cost, because it costs nothing while it's stopped.
+- **Database**: the managed database and its allocated storage, if the app has one.
+- **AI usage**: the app's [AI proxy](/learn/apps/ai-proxy) spend so far this month, carried forward at the same pace to the end of the month, if the proxy is on.
+- **Estimated monthly cost**: the total, shown when there's more than one of the above.
+
+If the app has a managed database, a meter shows its storage used against what's allocated. The section always shows monthly figures, whatever date range you pick for the tab. The app's sandbox isn't included: it's billed only while someone works in it.
+{/* DOCS-UPDATER: please verify — mono-builder#3322 adds this section to the deployed app's live page Usage tab (apps/live/tabs/usage); confirm how users reach that tab. */}
+
 ### When your balance runs out
 
 Starting a coding session, or sending a new message in one, requires a positive balance.

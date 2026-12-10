@@ -33,6 +33,15 @@ When you create a new environment, Major automatically provisions a matching Pos
 
 App collaborators (admins and editors) automatically get database access synced from your resource permissions. Managed databases are scoped to your app and can be configured per-environment.
 
+## Pricing
+
+A managed database is billed hourly from your organization's [credits](/settings/billing#managed-databases) while it's active. Each hour's charge covers the database and the storage allocated to it, so the price goes up as the volume grows. A database on the default 1 GiB volume costs about $0.0333 an hour, and each additional GiB allocated adds about $0.38 a month.
+
+A database created before December 9, 2026 that is still on its original 10 GiB volume is billed as if it had 1 GiB, so its price doesn't change. Once its volume grows, it's billed on its real size.
+
+To see what a database costs a month and how much of its storage is in use, open the **Costs** section of the app's **Usage** tab. See [App costs](/settings/billing#app-costs).
+{/* DOCS-UPDATER: please verify — prices from mono-builder#3322 (pod $0.00984/hr raw at 70% margin, storage $0.096/GiB-month raw at 75% margin). Confirm we want dollar figures on the public docs. */}
+
 ## Deleting a Database
 
 You can delete a managed database from three locations:
