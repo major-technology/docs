@@ -1,0 +1,109 @@
+---
+title: "Atlassian"
+description: "Connect Jira, Jira Service Management, and Confluence Cloud with your own Atlassian OAuth app."
+---
+
+The Atlassian connector gives agents, workflows, and apps access to one Atlassian Cloud site:
+
+- **Jira**: issues, projects, boards, sprints, and JQL search.
+- **Jira Service Management**: service desks, requests, customers, and organizations.
+- **Confluence**: spaces, pages, blog posts, comments, and CQL search.
+
+You choose Off, Read, or Read & write for each product. The connector uses an OAuth 2.0 (3LO) app that you create in your own Atlassian developer console, so the access belongs to your organization.
+
+You need an Atlassian account that can create apps in the [Atlassian developer console](https://developer.atlassian.com/console/myapps/), and access to the site you want to connect.
+
+## Set up
+
+Start in Major, because the dialog shows the scopes and the callback URL for your choices.
+
+1. Go to **Connectors** and click **Add Connector**.
+2. Search for **Atlassian** (or Jira, JSM, or Confluence) and choose it.
+3. Under **Access**, set each product to **Off**, **Read**, or **Read & write**.
+4. Keep the dialog open while you do the steps below.
+
+### 1. Create the OAuth app
+
+1. In the [developer console](https://developer.atlassian.com/console/myapps/), click **Create** and choose **OAuth 2.0 integration**.
+2. Give it a name, for example `Major`.
+3. When the console asks for the access type, choose **Resource-level**. A resource-level app is limited to the one site picked during sign-in. You cannot change this later.
+
+### 2. Add the scopes
+
+1. In Major, open **Scopes to add in your Atlassian app** and click **Copy all**. The list matches the access you picked.
+2. In the console, open your app and go to **Permissions**.
+3. Click **Add** (or **Configure**) next to each API the list names: **Jira API**, **Jira Service Management API** (under Jira API), **Confluence API**, and **User identity API**.
+4. For each API, add the scopes from the list. Each API has a **Classic scopes** tab and a **Granular scopes** tab. Use **Edit Scopes** on the tab that lists the scope, select it, and click **Save**.
+
+Add every scope in the list. Major requests all of them, and Atlassian refuses the sign-in if the app is missing one. `offline_access` is not in the console and not in the list: Major adds it to the sign-in request so the connection can refresh its token.
+
+### 3. Add the callback URL
+
+1. In Major, open **Scopes to add in your Atlassian app** and copy the **Callback URL**.
+2. In the console, go to **Authorization** and click **Add** next to **OAuth 2.0 (3LO)**.
+3. Paste the callback URL and click **Save changes**.
+
+### 4. Copy the client ID and secret
+
+1. In the console, go to **Settings**.
+2. Copy the **Client ID** and the **Secret**.
+
+### 5. Finish in Major
+
+1. In the dialog, paste the **Client ID** and **Client secret**.
+2. Choose **Shared Connection** (one Atlassian account for everyone) or **Per-User Connection** (each person signs in with their own account). For per-user, see [Per-user connections](#per-user-connections).
+3. Click **Connect**.
+4. On the Atlassian screen, pick your site and click **Accept**.
+
+Major records the site you picked on the environment. The connector page then shows it as **Connected site**.
+
+## Per-user connections
+
+A new Atlassian app works only for the account that created it. For other people in your organization to sign in with their own accounts:
+
+1. In the console, open your app and go to **Distribution**.
+2. Click **Edit** and set the status to **Sharing within organization**.
+3. Save.
+
+Only users in your Atlassian organization can then authorize the app.
+
+## Sites and environments
+
+Each Major environment connects to one Atlassian site.
+
+- The first connection in an environment records the site. Every later connection in that environment, including each person's per-user sign-in, must pick the same site. Picking a different one is rejected with a message that names both sites.
+- To use a sandbox site, add a second environment to the connector and connect it to the sandbox site. Apps and agents then reach the site of the environment they run in.
+- To move an environment to a different site, delete the connector and create it again.
+
+## Change access
+
+1. On the connector page, change the product levels under **Access**. **Scopes to add in your Atlassian app** shows the new list.
+2. Add any new scopes to your Atlassian app ([step 2](#2-add-the-scopes)).
+3. Click **Update**. Major starts a new Atlassian sign-in so the token gets the new scopes. Accept it.
+
+A level you lower takes effect after the sign-in. A level you raise works only if the app has the scopes.
+
+## Make requests
+
+Apps, agents, and workflows call Atlassian through the [HTTP proxy](/learn/connectors/proxy-fetch). Major adds the token. Use Atlassian's gateway URLs, not your site URL:
+
+1. Get the site's cloud ID: `GET https://api.atlassian.com/oauth/token/accessible-resources`. The `id` field is the cloud ID.
+2. Call the product APIs with it:
+
+| Product | Base URL |
+| --- | --- |
+| Jira and Jira Software | `https://api.atlassian.com/ex/jira/<cloudId>/rest/api/3/...`, `/rest/agile/1.0/...` |
+| Jira Service Management | `https://api.atlassian.com/ex/jira/<cloudId>/rest/servicedeskapi/...` |
+| Confluence | `https://api.atlassian.com/ex/confluence/<cloudId>/wiki/api/v2/...`, `/wiki/rest/api/...` |
+
+The proxy accepts only `api.atlassian.com`. A request to `https://<your-site>.atlassian.net` is rejected.
+
+## Troubleshooting
+
+| Problem | Cause and fix |
+| --- | --- |
+| Atlassian shows an error before the consent screen | The callback URL is missing or different from the one in Major ([step 3](#3-add-the-callback-url)), or the app is missing a scope from the list ([step 2](#2-add-the-scopes)). |
+| `This environment is connected to <site>, but you selected <other site>.` | The environment already has a site. Sign in again and pick the connected site, or use another environment. |
+| `Your Atlassian account lists more than one site ...` | Major could not tell which site you picked. Sign in again and pick one site. |
+| Another person cannot sign in with a per-user connection | Set the app's distribution to **Sharing within organization** ([Per-user connections](#per-user-connections)). |
+| A call returns `401` or a scope error | The product is Off or Read for that call, or the app lacks the scope. Change the access level and sign in again. |
