@@ -83,6 +83,7 @@ Don't see what you need? Use [Custom API](#generic-and-custom), [GraphQL](#gener
 | SharePoint | Access sites, lists, document libraries, and files. | Shared, per-user |
 | Microsoft To Do | Read, create, and manage task lists and tasks. Choose **Read Only** or **Read & Write** access when you connect. Reached through the [HTTP proxy](#generic-and-custom). | Shared, per-user |
 | Notion | Read and write pages, databases, and blocks, and search a workspace. | Shared, per-user |
+| [Atlassian](/reference/connectors/atlassian) | Jira, Jira Service Management, and Confluence Cloud, with your own OAuth app. | Shared, per-user |
 | Linear | Access issues, projects, and more. | Shared, per-user |
 | Smartsheet | Access sheets, dashboards, and more. | Shared, per-user |
 | Zendesk | Read and update tickets, users, and comments, and search Zendesk Support. | Shared |
@@ -142,7 +143,7 @@ The URL you give a Custom API or GraphQL connector must use `https` and must not
 
 ## Catalog connectors
 
-In addition to the connectors above, the Add Connector dialog includes a catalog of more than 200 additional apps, such as Jira, Confluence, Asana, Airtable, monday, ClickUp, Zoom, Intercom, Gong, RingCentral, Shopify, Xero, Pipedrive, Greenhouse, Box, Dropbox, Google Ads, Datadog, Sentry, and GitLab. Search the dialog to find one. Catalog connectors use shared authentication and are reached through the [HTTP proxy](#generic-and-custom).
+In addition to the connectors above, the Add Connector dialog includes a catalog of more than 200 additional apps, such as Asana, Airtable, monday, ClickUp, Zoom, Intercom, Gong, RingCentral, Shopify, Xero, Pipedrive, Greenhouse, Box, Dropbox, Google Ads, Datadog, Sentry, and GitLab. Search the dialog to find one. Catalog connectors use shared authentication and are reached through the [HTTP proxy](#generic-and-custom).
 
 {/* DOCS-UPDATER: please verify — mono-builder#2680 enables per-user OAuth for Gong on the shared OAuth framework, but this page lists Gong as a catalog (shared-only) connector. Confirm whether Gong also has a native connector that should get a row with "Shared, per-user". */}
 

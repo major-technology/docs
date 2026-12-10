@@ -131,6 +131,7 @@
             "group": "Connectors",
             "pages": [
               "reference/connectors/overview",
+              "reference/connectors/atlassian",
               "reference/connectors/google-workspace-admin",
               "reference/connectors/microsoft-sql-server"
             ]
