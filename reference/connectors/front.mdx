@@ -1,0 +1,67 @@
+---
+title: "Front"
+description: "Connect Front with your own Front OAuth app."
+---
+
+The Front connector gives agents, workflows, and apps access to your Front company through the Front Core API: conversations, messages, contacts, inboxes, tags, and teammates.
+
+The connector uses an OAuth app that a Front admin creates in your own Front company, so the access belongs to your organization. What the connector can read and change is decided by the resources and permissions you pick on that app.
+
+You need a Front admin account. Only a Front admin can create the app and connect it.
+
+## Set up
+
+Start in Major, because the dialog shows the callback URL.
+
+1. Go to **Connectors** and click **Add Connector**.
+2. Search for **Front** and choose it.
+3. Keep the dialog open while you do the steps below.
+
+### 1. Create the app in Front
+
+1. In Front, go to **Settings > Company > Developers** and create an app.
+2. Give it a name, for example `Major`.
+
+### 2. Turn on OAuth and add the callback URL
+
+1. In Major, copy the **Callback URL** from the dialog.
+2. In your Front app, add the **OAuth** feature and paste the callback URL as its redirect URL.
+3. Pick the resources and permissions the app can use. Front sets these on the app, not during sign-in, so the connector can do exactly what you allow here.
+
+### 3. Copy the client ID and secret from Front
+
+Copy the app's **Client ID** and **Client secret** from its OAuth feature.
+
+### 4. Finish in Major
+
+1. In the dialog, paste the **Client ID** and **Client secret**.
+2. Click **Connect**.
+3. Sign in to Front as an admin and authorize the app.
+
+Each Major environment has its own client ID and secret. To use a different Front app in another environment, select that environment on the connector page and enter its client ID and secret there.
+
+## Shared connections only
+
+Front lets only admins authorize an OAuth app, so the connector is shared: every app user and agent run uses the one connected Front account. Per-user connections are not available.
+
+## Change what the connector can access
+
+Change the resources and permissions on your Front app. If calls still fail afterwards, reconnect the connector in Major.
+
+## Make requests
+
+Apps, agents, and workflows call Front through the [HTTP proxy](/learn/connectors/proxy-fetch). Major adds the token.
+
+Use the Core API host, for example `GET https://api2.frontapp.com/conversations`.
+
+The proxy accepts only `api2.frontapp.com`. Front returns links on your company's own host (`https://<your-company>.api.frontapp.com/...`) in some responses. Rewrite them to `api2.frontapp.com` before following them, or the request is rejected.
+
+## Troubleshooting
+
+| Problem | Cause and fix |
+| --- | --- |
+| `Front needs the client ID and secret of your Front app` | The connector was saved without a client ID and secret. Enter both ([step 3](#3-copy-the-client-id-and-secret-from-front)). |
+| Front shows an error before the consent screen | The callback URL on the Front app is missing or different from the one in Major ([step 2](#2-turn-on-oauth-and-add-the-callback-url)). |
+| The sign-in is refused | The person signing in is not a Front admin. |
+| A call returns `403` | The Front app does not have that resource or permission. Add it on the app and reconnect. |
+| A call to a `<your-company>.api.frontapp.com` URL is rejected | The proxy accepts only `api2.frontapp.com`. Use that host. |

@@ -84,6 +84,11 @@ Don't see what you need? Use [Custom API](#generic-and-custom), [GraphQL](#gener
 | Microsoft To Do | Read, create, and manage task lists and tasks. Choose **Read Only** or **Read & Write** access when you connect. Reached through the [HTTP proxy](#generic-and-custom). | Shared, per-user |
 | Notion | Read and write pages, databases, and blocks, and search a workspace. | Shared, per-user |
 | [Atlassian](/reference/connectors/atlassian) | Jira, Jira Service Management, and Confluence Cloud, with your own OAuth app. | Shared, per-user |
+| [Front](/reference/connectors/front) | Conversations, messages, contacts, and inboxes in Front, with your own OAuth app. Reached through the [HTTP proxy](#generic-and-custom). | Shared |
+| [Calendly](/reference/connectors/calendly) | Event types, scheduled events, availability, and scheduling links, with your own OAuth app. Reached through the [HTTP proxy](#generic-and-custom). | Shared |
+| Asana | Tasks, projects, and workspaces in Asana. Uses a personal access token, or a service account token (Asana Enterprise) so the connector does not depend on one person. Reached through the [HTTP proxy](#generic-and-custom) at `https://app.asana.com/api/1.0`. | Shared |
+| Airtable | Bases, tables, and records in Airtable. Uses a personal access token with the `data.records:read`, `data.records:write`, and `schema.bases:read` scopes and every base the connector should reach. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.airtable.com/v0`. | Shared |
+| Typeform | Forms, responses, and workspaces in Typeform. Uses a personal access token with the scopes you choose when you create it. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.typeform.com`. | Shared |
 | Linear | Access issues, projects, and more. | Shared, per-user |
 | Smartsheet | Access sheets, dashboards, and more. | Shared, per-user |
 | Zendesk | Read and update tickets, users, and comments, and search Zendesk Support. | Shared |
@@ -143,7 +148,7 @@ The URL you give a Custom API or GraphQL connector must use `https` and must not
 
 ## Catalog connectors
 
-In addition to the connectors above, the Add Connector dialog includes a catalog of more than 200 additional apps, such as Asana, Airtable, monday, ClickUp, Zoom, Intercom, Gong, RingCentral, Shopify, Xero, Pipedrive, Greenhouse, Box, Dropbox, Google Ads, Datadog, Sentry, and GitLab. Search the dialog to find one. Catalog connectors use shared authentication and are reached through the [HTTP proxy](#generic-and-custom).
+In addition to the connectors above, the Add Connector dialog includes a catalog of more than 200 additional apps, such as monday, ClickUp, Zoom, Intercom, Gong, RingCentral, Shopify, Xero, Pipedrive, Greenhouse, Box, Dropbox, Google Ads, Datadog, Sentry, and GitLab. Search the dialog to find one. Catalog connectors use shared authentication and are reached through the [HTTP proxy](#generic-and-custom).
 
 {/* DOCS-UPDATER: please verify — mono-builder#2680 enables per-user OAuth for Gong on the shared OAuth framework, but this page lists Gong as a catalog (shared-only) connector. Confirm whether Gong also has a native connector that should get a row with "Shared, per-user". */}
 
