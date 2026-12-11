@@ -1,0 +1,77 @@
+---
+title: "Calendly"
+description: "Connect Calendly with your own Calendly OAuth app."
+---
+
+The Calendly connector gives agents, workflows, and apps access to one Calendly account through the Calendly API: event types, scheduled events and invitees, availability, scheduling links, and routing forms.
+
+The connector uses an OAuth app that you create in your own Calendly account, so the access belongs to your organization.
+
+## Set up
+
+Start in Major, because the dialog shows the scopes and the callback URL.
+
+1. Go to **Connectors** and click **Add Connector**.
+2. Search for **Calendly** and choose it.
+3. Keep the dialog open while you do the steps below.
+
+### 1. Create the OAuth app in Calendly
+
+1. Go to [Calendly's developer tools](https://calendly.com/app/developer) (not Major) and create an OAuth app.
+2. Give it a name, for example `Major`.
+
+### 2. Add the callback URL and scopes in Calendly
+
+1. In Major, copy the **Callback URL** from the dialog and add it to your Calendly app as its redirect URI.
+2. In Major, under **Scopes to enable in your Calendly app**, click **Copy all**.
+3. Enable every scope in the list on your Calendly app.
+
+Major requests all of these scopes at sign-in:
+
+| Scope | Used for |
+| --- | --- |
+| `users:read` | Read the connected user. Used to test the connection. |
+| `organizations:read` | Read the organization and its memberships. |
+| `event_types:write` | Read and change event types. |
+| `scheduled_events:write` | Read scheduled events and invitees, and cancel events. |
+| `availability:write` | Read and change availability schedules. |
+| `scheduling_links:write` | Create single-use scheduling links. |
+| `routing_forms:read` | Read routing forms and submissions. |
+| `webhooks:write` | Manage webhook subscriptions. |
+
+A `:write` scope includes the matching read access.
+
+### 3. Copy the client ID and secret from Calendly
+
+Copy the app's **Client ID** and **Client secret**.
+
+### 4. Finish in Major
+
+1. In the dialog, paste the **Client ID** and **Client secret**.
+2. Click **Connect**.
+3. Sign in to Calendly and approve the access.
+
+## Shared connections only
+
+The connector is shared: every app user and agent run uses the one connected Calendly account. Per-user connections are not available.
+
+## Rotate the OAuth app credentials
+
+On the connector page, the **Calendly OAuth app** section shows the saved client ID and whether a secret is set. Enter a new client ID or client secret there to replace them.
+
+## Make requests
+
+Apps, agents, and workflows call Calendly through the [HTTP proxy](/learn/connectors/proxy-fetch). Major adds the token.
+
+Use the Calendly API host, for example `GET https://api.calendly.com/users/me`.
+
+The proxy accepts only `api.calendly.com`.
+
+## Troubleshooting
+
+| Problem | Cause and fix |
+| --- | --- |
+| `Calendly needs the client ID and secret of your Calendly OAuth app` | The connector was saved without a client ID and secret. Enter both ([step 3](#3-copy-the-client-id-and-secret-from-calendly)). |
+| Calendly shows an error before the consent screen | The callback URL on the Calendly app is missing or different from the one in Major, or the app is missing a scope from the list ([step 2](#2-add-the-callback-url-and-scopes-in-calendly)). |
+| `Calendly supports shared connections only` | The connector was saved as per-user. Use a shared connection. |
+| A call returns `401` or `403` | The connection needs to be reconnected, or the Calendly app lacks the scope for that call. Check the app's scopes and connect again. |
