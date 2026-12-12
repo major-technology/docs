@@ -118,6 +118,8 @@ The **Used by** column on the **Connectors** page shows the apps, agents, and wo
 
 You only see the apps, agents, and workflows you have access to.
 
+When you delete a connector, from its row menu on the **Connectors** page or from its detail page, the confirmation dialog uses the same list: it names each app, agent, and workflow that uses the connector and will lose access to it, each linked, or says that nothing uses it.
+
 ## Rate limiting
 
 Set hourly and daily invocation limits on any connector to protect downstream services from runaway usage. When a limit is reached, requests return `429 Too Many Requests` until the window resets. Configure limits when creating or editing a connector.
