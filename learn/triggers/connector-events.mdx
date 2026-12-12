@@ -81,7 +81,7 @@ If the secret in GitHub doesn't match the one saved in Major, deliveries are dro
 | --- | --- | --- |
 | `config.connector_type` | Yes | The connector, such as `slack`, `stripe`, or `github`. |
 | `config.resource_id` | Yes | The id of the connected resource to listen to. If you have two Stripe accounts connected, this picks which one. |
-| `config.options.events` | Yes | One or more event types, with no duplicates. |
+| `config.options.events` | Yes | One or more event types. Order doesn't matter, and listing an event twice is the same as listing it once. |
 | `config.options.filter` | No | A CEL expression. Only events for which it's true start a run. |
 | `config.options.includeAppMessages` | No | Slack (Personal) only. Include messages posted by apps and bots, which are excluded by default. In the editor this is **Include app messages**. |
 | `config.options.includeBotMessages` | No | Slack only. Include messages from bots and apps, which are excluded by default. |
@@ -89,6 +89,12 @@ If the secret in GitHub doesn't match the one saved in Major, deliveries are dro
 | `input` | No | A projection that picks or reshapes the event into the workflow's input. |
 
 In the workflow editor, add a trigger, choose **Connector event**, pick the connected connector, and select events from the list. Some catalog connectors take one event per trigger and show extra **Event options** for it. For Outlook Calendar, a **Calendar** dropdown lists the account's calendars; leave it on **Default calendar** to follow the account's default.
+
+### Several triggers on the same connector
+
+One workflow can have more than one trigger on the same connector and event, for example two Google Calendar triggers on one connection that each watch a different calendar.
+
+Outlook is the exception, because Microsoft allows only one subscription per mailbox or calendar. Within one workflow, you can have one Outlook Mail trigger per connector, and one Outlook Calendar trigger per connector and calendar. A second one fails validation with "Another trigger already subscribes to this Outlook inbox or calendar".
 
 Outlook Calendar event payloads include `changeType` (`created`, `updated`, or `deleted`) and `calendarId`. A deleted event can no longer be read from Microsoft, so its payload has only `id`, `changeType`, and `calendarId`.
 
