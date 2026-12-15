@@ -47,9 +47,17 @@ Once answered, the card shows a summary of each question's answer and attached f
 
 ### Sandboxes
 
-Apps, agents, skills, and workflows are each edited on a sandbox attached to the chat. Several can be attached at once, so one conversation can build an app and the agent it calls. A sandbox is held by one person at a time; if someone else is editing the same item, the Platform Agent tells you it is locked.
+Apps, agents, skills, and workflows are each edited on a sandbox attached to the chat. Several can be attached at once, so one conversation can build an app and the agent it calls.
 
 Chats you start from an item's editor are pinned to that item, and its sandbox starts automatically.
+
+### Building together
+
+Several people can work in the same chat. Anyone who can edit the chat's app, agent, skill, workflow, or file can send messages in it, and their chat uses the sandbox that's already running instead of being locked out. The Platform Agent acts as whoever sent the latest message: its tool calls run with that person's permissions and connections. A reply that's still running when someone else sends a message finishes as the newer sender.
+
+The chat header shows who else has the chat open, the composer shows who is typing, and each message shows who sent it.
+
+If someone else is already building an app, opening its editor takes you into their chat, and the app page's **Edit** button reads **Join**. Agent, skill, and workflow pages still disable **Edit** while someone else is editing, and only the person who started a skill or workflow sandbox can save from it.
 
 ### Tool cards
 

@@ -54,6 +54,8 @@ Don't see what you need? Use [Custom API](#generic-and-custom), [GraphQL](#gener
 | Apollo | Prospecting, enrichment, and sequences in Apollo.io. | Shared, per-user |
 | ZoomInfo | Company, contact, and intent data. Available on request. | Shared, per-user |
 | Fireflies | Read meeting transcripts, summaries, and users, and upload audio. | Shared |
+| Pipedrive | Deals, persons, organizations, activities, and pipelines in Pipedrive. Uses a personal API token. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.pipedrive.com`. | Shared |
+| RocketReach | People and company lookup and contact enrichment. Uses an API key. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.rocketreach.co/api/v2`. | Shared |
 
 ## Finance and operations
 
@@ -65,6 +67,8 @@ Don't see what you need? Use [Custom API](#generic-and-custom), [GraphQL](#gener
 | Acumatica | Access Acumatica ERP entities, Generic Inquiries, and actions. | Shared |
 | SAP S/4HANA | Call SAP S/4HANA OData and REST APIs, in sandbox or production. | Shared |
 | DocuSign | Access DocuSign eSignature. | Shared |
+| PandaDoc | Documents, templates, and e-signatures in PandaDoc. Uses an API key, which acts as the PandaDoc user who created it. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.pandadoc.com/public`. EU-hosted PandaDoc accounts aren't supported yet. | Shared |
+| ERPNext | Doctypes, documents, and whitelisted methods on your own ERPNext (Frappe) site. Uses an API key and secret, and your site's URL, which can differ per environment. Reached through the [HTTP proxy](#generic-and-custom) under your site's `/api`. | Shared |
 | Vanta | Access compliance automation data. Available on request. | Shared |
 
 ## Productivity and communication
@@ -92,6 +96,13 @@ Don't see what you need? Use [Custom API](#generic-and-custom), [GraphQL](#gener
 | Linear | Access issues, projects, and more. | Shared, per-user |
 | Smartsheet | Access sheets, dashboards, and more. | Shared, per-user |
 | Zendesk | Read and update tickets, users, and comments, and search Zendesk Support. | Shared |
+| Zoom | Meetings, recordings, users, and webinars, with your own Zoom OAuth app. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.zoom.us`. | Shared |
+| Zoho Mail | Messages, folders, and sending email, with your own Zoho OAuth client. Pick your Zoho data center (`com`, `eu`, `in`, `com.au`, or `jp`) when you create the connector. Reached through the [HTTP proxy](#generic-and-custom). | Shared |
+| SendGrid | Transactional email, templates, and contacts in Twilio SendGrid. Uses an API key. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.sendgrid.com/v3`. | Shared |
+| Twilio | Send SMS and WhatsApp messages, place calls, and manage phone numbers. Uses your Account SID and Auth Token. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.twilio.com` and Twilio's product APIs. | Shared |
+| WhatsApp Business | Send and read WhatsApp messages through the WhatsApp Cloud API. Uses a Meta system user access token with the `whatsapp_business_messaging` and `whatsapp_business_management` permissions. Reached through the [HTTP proxy](#generic-and-custom). | Shared |
+| WordPress.com | Sites, posts, pages, and media on WordPress.com, with your own WordPress.com application. Reached through the [HTTP proxy](#generic-and-custom) at `https://public-api.wordpress.com`. | Shared |
+| Canvas | Courses, assignments, enrollments, and grades in Canvas LMS. Uses an access token and your institution's Canvas URL, which can differ per environment. Reached through the [HTTP proxy](#generic-and-custom) under your Canvas URL's `/api`. | Shared |
 
 ## IT and identity
 
@@ -108,6 +119,8 @@ Don't see what you need? Use [Custom API](#generic-and-custom), [GraphQL](#gener
 | LinkedIn Marketing API | Access ad accounts, campaigns, creatives, and ad analytics. | Shared, per-user |
 | Meta Marketing | Access Meta (Facebook) campaigns, ads, insights, and lead forms. Available on request. | Shared, per-user |
 | TikTok Ads | Access ad accounts, campaigns, and ad reports. | Shared, per-user |
+| Mailchimp | Audiences, members, campaigns, and reports. Uses an API key. Major reaches the data center named in the key's suffix (for example, `-us21`), so a key without one can't connect. Reached through the [HTTP proxy](#generic-and-custom). | Shared |
+| Semrush | Domain, keyword, and backlink reports. Uses an API key. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.semrush.com`. | Shared |
 | Snitchfeed (API) | Monitor X/Twitter and LinkedIn posts. | Shared |
 | Snitchfeed (MCP) | Use Snitchfeed's MCP server for mentions, listeners, feeds, and analytics. | Shared, per-user |
 
@@ -122,12 +135,16 @@ Don't see what you need? Use [Custom API](#generic-and-custom), [GraphQL](#gener
 | Langfuse | LLM observability, tracing, and prompts. | Shared |
 | Browserbase | Headless browser automation. | Shared |
 | Clerk | Call the Clerk Backend API to manage users and sessions. | Shared |
+| Anthropic | Call the Anthropic API (Claude messages, models, and batches) with your own API key. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.anthropic.com`. To add AI to an app without your own key, use the [AI proxy](#major-platform-resources). | Shared |
+| OpenAI | Call the OpenAI API (responses, embeddings, images, and models) with your own API key. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.openai.com`. | Shared |
 
 ## Storage
 
 | Connector | Description | Auth |
 | --- | --- | --- |
 | Amazon S3 | Read and write objects, generate presigned URLs, and upload and download files. | Shared (access keys or identity) |
+| Box | Files, folders, search, and collaborations, with your own Box OAuth app. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.box.com` and `https://upload.box.com`. | Shared |
+| Dropbox | Files, folders, search, and sharing, with your own Dropbox OAuth app. Reached through the [HTTP proxy](#generic-and-custom) at `https://api.dropboxapi.com` and `https://content.dropboxapi.com`. | Shared |
 
 Google Drive and SharePoint are listed under [Productivity and communication](#productivity-and-communication). For storage that Major hosts for you, see [Managed file storage](#major-platform-resources).
 
@@ -148,7 +165,9 @@ The URL you give a Custom API or GraphQL connector must use `https` and must not
 
 ## Catalog connectors
 
-In addition to the connectors above, the Add Connector dialog includes a catalog of more than 200 additional apps, such as monday, ClickUp, Zoom, Intercom, Gong, RingCentral, Shopify, Xero, Pipedrive, Greenhouse, Box, Dropbox, Google Ads, Datadog, Sentry, and GitLab. Search the dialog to find one. Catalog connectors use shared authentication and are reached through the [HTTP proxy](#generic-and-custom).
+In addition to the connectors above, the Add Connector dialog includes a catalog of more than 200 additional apps, such as monday, ClickUp, Intercom, Gong, RingCentral, Shopify, Xero, Greenhouse, Google Ads, Datadog, Sentry, and GitLab. Search the dialog to find one. Catalog connectors use shared authentication and are reached through the [HTTP proxy](#generic-and-custom).
+
+When an app gets a native connector, its catalog entry is removed from the dialog, so searching for it finds the native connector instead. This has happened for PandaDoc, Pipedrive, RocketReach, SendGrid, ERPNext, Twilio, WhatsApp Business, Zoom, Box, Dropbox, Zoho Mail, Mailchimp, Semrush, Canvas, Anthropic, OpenAI, and WordPress.com. Connectors you already added from the catalog keep working.
 
 {/* DOCS-UPDATER: please verify — mono-builder#2680 enables per-user OAuth for Gong on the shared OAuth framework, but this page lists Gong as a catalog (shared-only) connector. Confirm whether Gong also has a native connector that should get a row with "Shared, per-user". */}
 
