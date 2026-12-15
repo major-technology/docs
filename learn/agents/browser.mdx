@@ -37,7 +37,7 @@ Before it sends, posts, buys, submits a form, deletes something, or changes acco
 ### What it can't do
 
 - **Open Major apps.** The browser isn't signed in to Major, so a deployed app only shows its sign-in page. Session preview URLs are blocked. To check an app, the Platform Agent uses the app's preview and logs instead.
-- **Handle every sign-in check on its own.** For one-time codes or "approve on your phone" prompts, the agent asks you in the chat.
+- **Handle every sign-in check on its own.** For one-time codes sent to you by SMS or email, or "approve on your phone" prompts, the agent asks you in the chat. Authenticator-app codes are different: the agent fills them from a saved login's [authenticator key](#authenticator-codes-2fa).
 - **Go where your [browser controls](/settings/browser-controls) don't allow.** Blocked sites, allowlists, and rules are checked before every action.
 
 ## Turning it on for an agent
@@ -72,6 +72,14 @@ Also good to know:
 
 - Logins are saved per exact site, so `www.example.com` and `example.com` need separate logins.
 - On signup forms, Major generates a password and saves the new login for you.
+
+### Authenticator codes (2FA)
+
+A saved login can hold the site's authenticator setup key, so the agent can get past an authenticator-app (TOTP) step without asking you for a code. When the sign-in step asks for the code, Major types the current one into the page. The setup key itself is never typed into a page and the AI never sees it. If a code has less than 5 seconds left, Major waits for the next one.
+
+To add a key, use **Add authenticator key (2FA)** when you add a login, or fill the **Authenticator setup key** field when a login card asks for it. In the site's 2FA settings, add an authenticator app and choose the option to show the key instead of scanning (often **Can't scan?** or **Show key**), then paste the key or the `otpauth://` link. A 6-digit code isn't a setup key and is rejected. If the site allows only one authenticator, scan the same QR code with your phone too, so you can still sign in yourself.
+
+When you edit a login that has a key, the dialog shows the current code, so you can confirm the 2FA setup on the site.
 
 ### Managing your saved logins
 
