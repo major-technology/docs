@@ -108,6 +108,17 @@ For GCP services (BigQuery), you can authenticate via a service account JSON key
 
 Identity-based authentication is more secure and avoids storing long-lived credentials.
 
+## Switching a catalog connector to a direct connection
+
+Some apps in the [connector catalog](/reference/connectors/overview#catalog-connectors) also have a direct, native connector. When one does, an admin of the catalog connector sees a banner on its page, for example **A direct Zoom connection is available**. Switching keeps the connector's name and ID, so the apps, agents, and workflows that use it keep working.
+
+- If you're an admin of a shared native connector for that app, pick it in the banner and click **Replace connector**. The catalog connector takes over the native connector's type, settings, and credentials, and the native connector is deleted.
+- If you don't have one yet, click the banner's **Create** button (for example, **Create Zoom connector**). Once you've set it up, you're sent back and the replacement runs on its own.
+
+Only a shared native connector can be the replacement. A per-user one can't, because its other users' sign-ins can't move with it.
+
+{/* DOCS-UPDATER: please verify — mono-builder#3424 shows this banner on Pipedream-backed connectors (subtype `pipedream`) whose catalog entry has a `nativeSubtype`. This page assumes those are the Add Connector catalog connectors; confirm it isn't also meant for the "Pipedream Instance" connector. */}
+
 ## What uses a connector
 
 The **Used by** column on the **Connectors** page shows the apps, agents, and workflows that use each connector. It shows the first one by name, then a count of the rest (for example, `Customer Portal +5`). Click it to see the full list, with each item labeled **App**, **Agent**, or **Workflow** and linked. A connector that nothing uses shows **Not used**.
