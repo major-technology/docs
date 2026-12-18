@@ -35,6 +35,7 @@
               "learn/apps/ai-proxy",
               "learn/apps/agents-client",
               "learn/apps/domains",
+              "learn/apps/design-systems",
               "learn/apps/theming",
               "learn/apps/queries",
               "learn/apps/errors",
@@ -115,6 +116,7 @@
             "pages": [
               "reference/cli/overview",
               "reference/cli/app",
+              "reference/cli/design-system",
               "reference/cli/agent",
               "reference/cli/skill",
               "reference/cli/workflow",

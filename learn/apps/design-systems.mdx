@@ -1,0 +1,105 @@
+---
+title: "Design Systems"
+description: "Your organization's own components, tokens, and guidelines, which Major builds every app with."
+---
+
+A design system is your organization's look and the rules for using it, packaged so that Major builds apps with it. Without one, every app's agent picks colors, spacing, and components on its own, and two apps from the same team end up looking like two different products. With one, every app uses the same components and tokens, and the agent follows your guidelines instead of guessing.
+
+Design systems replace [themes](/learn/apps/theming). A theme set a few colors and shadows. A design system also carries the components themselves, their usage rules, your fonts and logos, and written guidance on tone and layout.
+
+## What a design system holds
+
+A design system is a package, kept in its own GitHub repository. Apps get a copy of it in `packages/design-system/` and import it as `@major/design-system`.
+
+| Part | What it is |
+| --- | --- |
+| **Tokens** | Colors for light and dark mode, typography and fonts, spacing, radius, borders, shadows, layout, motion, and icons. Defined in `design-system.json`. |
+| **Components** | React components, each with a README that says what it's for and how to use it, plus examples. Major's base system ships a set of common ones (buttons, inputs, tables, dialogs and more), built on shadcn/ui. |
+| **Docs** | An introduction with your principles, foundations (color, type, spacing), guidelines (voice, layout, usage rules), and any sections you add. |
+| **Brand assets** | Your logo and mark, their dark versions, a favicon, and folders of other brand files. |
+| **Fonts** | Each font loads from Google Fonts, an npm package, the system, or files kept in the package's `fonts/` folder. |
+
+The package also has a generated `docs/index.md`: a map with one line per docs page and component. It's the first file an app's agent reads, so keep each component's first README paragraph and each page's description accurate.
+
+## How far you can take it
+
+A design system can start from one of two places:
+
+- **Major's components with your tokens.** Change the colors, fonts, radius, and the rest, and the components follow. You can change any component, add your own, or add any shadcn/ui component.
+- **An npm component library**, such as Mantine, Carbon, MUI, Chakra, or Ant Design. Use it restyled by your tokens, or as it ships. Apps then compose the library's components; they don't add new ones to the package.
+
+Beyond components, you can add docs sections for anything your team agrees on, such as how to write empty states, which chart to use for which data, or how forms are laid out. The agent reads them when it builds a screen they apply to.
+
+## Creating a design system
+
+Organization admins create design systems, in either of these ways:
+
+- **From the Build page.** Describe your brand, paste your website, or attach a brand book, logos, or screenshots. Major takes the colors, fonts, logos, and rules from them and builds the system.
+- **Create your own**, on Major's design system in the library, while your organization has no system of its own. It makes a copy of Major's system, published as version 1, that you then change in its editor.
+
+All your organization's systems are under **Apps → Design systems** in the sidebar, and search (⌘K) finds them too.
+
+## Editing and publishing
+
+Each design system has an editor: a chat on the left, and the system's showcase on the right, which updates as you work. Ask for changes in the chat ("make the primary color darker", "add a stat card for metrics with a trend"), or point at a part of the showcase and ask about it.
+
+Changes reach apps only when you publish:
+
+- **Publish** builds the system and adds a version. A dot on the Publish button means there are changes that aren't published yet.
+- **Versions** lists every publish and the commits in it. You can unpublish the latest version while no app has installed it and it isn't the only one: the showcase, new apps, and coding sessions go back to the version before it, and the next publish takes its number again.
+
+Members with the **Editor** role on a design system can edit and publish it, which lets a designer own the system without being an admin. Admins give that role with **Share**.
+
+### The showcase
+
+Every published system has a showcase: a site that shows its colors, type, and every component with its examples and props. Members of your organization who can create apps can open it, and you can send them its link.
+
+## The default system
+
+New apps start from your organization's default design system. Until your organization has a default of its own, new apps use Major's base design system.
+
+- A system made with **Create your own** becomes the default once version 1 is built.
+- A system started from the **Build page** has no version until you publish it. Publish it, then turn on **Default for new apps** in its settings.
+
+An admin can make any published system the default in its settings.
+
+To build one app with a system other than the default, use **Create app** on the Build page and pick the system there.
+
+A design system can be deleted only when no app uses it, and the default only when it's your organization's last one.
+
+## Design systems in apps
+
+Apps built on the Vite-Hono and Next.js templates can use a design system. New Vite-Hono apps start on one.
+
+An app is on one design system at one version. Its **Design system** tab shows which, with the system's showcase as the preview. The agent that builds the app reads the package's docs before it writes UI, imports components only from the package, and styles only with the system's tokens.
+
+### Updating to a newer version
+
+When the system has a newer published version than the app, the Design system tab shows **Update to v*N***. The app's agent then moves the app to that version and reviews the pages that rely on what changed.
+
+Apps don't update on their own: publishing a version never changes a running app. Each app moves when someone updates it, so a change can't break an app nobody is watching.
+
+If the app changed files in its copy of the package, the update merges those changes with the new version. Where both changed the same lines, the files are left with conflict markers for you or the agent to resolve.
+
+### Switching to another design system
+
+**Change design system** on the Design system tab lets you pick another published system. The agent replaces the package and rebuilds every screen with the new system's components. It maps each usage by its role on the page, not by component name, since a `Card` in one system may be a `Stat` or a `Tile` in another. Changes made to the old package are dropped.
+
+### Apps on a theme
+
+Themes can no longer be created or edited. You can still delete a theme or change which one is the default.
+
+If your organization had customized its default theme or uploaded a logo, it now has its own design system made from them, so new apps keep looking the way they did. Organizations on the stock theme without a logo use Major's base design system, which has the stock theme's look.
+
+Existing apps keep their theme until you move them. To move one, open its **Branding** tab and click **Choose design system**. The agent puts the package in the app, connects it to the app's styles, rebuilds the screens with the system's components, and removes the theme and the old components. Once an app is on a design system, it can't go back to a theme.
+
+## From the CLI
+
+The app's agent runs the same steps with the CLI, and you can run them yourself in an app's folder:
+
+```bash
+major design-system update                  # move to the latest version of the app's system
+major design-system add <designSystemId>    # move to another system
+```
+
+See [`major design-system`](/reference/cli/design-system).

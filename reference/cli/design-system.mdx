@@ -1,0 +1,30 @@
+---
+title: "major design-system"
+description: "Put a design system in an app, or move the app to a newer version."
+---
+
+`major design-system` installs an app's [design system](/learn/apps/design-systems) in `packages/design-system/`, where the app imports it as `@major/design-system`. Run it in the app's folder. Each subcommand runs `pnpm install`, records the version on the app, and commits. In a Major sandbox it also restarts the preview, so the dev server picks up the package's dependencies.
+
+## major design-system add
+
+Put a design system in the app.
+
+```bash
+major design-system add [designSystemId]
+```
+
+With an ID, moves the app to that design system at its latest published version. The package is replaced whole, so changes the app made to the old one are dropped. The ID is the last part of the system's page URL, `/apps/design-systems/<designSystemId>`. To rebuild the app's screens with the new system, ask the app's agent to switch systems instead of running this yourself.
+
+Without an ID, puts in the version the app is pinned to. This is how a new app gets its design system. A repo that already holds that version is left as it is.
+
+In an app from before design systems, the package becomes a dependency of the app's UI: `frontend/` in a Vite-Hono app, the repo root in a Next.js app. Connecting the app's styles and root component to the package is left to the app's code.
+
+## major design-system update
+
+Move the app to the latest published version of its design system.
+
+```bash
+major design-system update
+```
+
+If the app hasn't changed its copy of the package, the package is replaced. Otherwise each file the app changed is merged with the new version. Where both changed the same lines, the files are left with conflict markers, uncommitted, for you to resolve and commit.
