@@ -98,6 +98,43 @@ Apps, agents, and workflows call Atlassian through the [HTTP proxy](/learn/conne
 
 The proxy accepts only `api.atlassian.com`. A request to `https://<your-site>.atlassian.net` is rejected.
 
+## Workflow triggers
+
+A change to a Jira issue can start a workflow. In the workflow editor, add a [connector event](/learn/triggers/connector-events) trigger, pick the Atlassian connector, and choose the events:
+
+| Event | Sent when |
+| --- | --- |
+| `jira:issue_created` | An issue is created. |
+| `jira:issue_updated` | An issue changes. |
+| `jira:issue_deleted` | An issue is deleted. |
+
+Every trigger needs a **JQL filter**, such as `project = SUP`. Jira sends events only for issues that match it. Jira does not accept a webhook without a filter, so Major requires one.
+
+```jsonc
+{
+  "id": "new_support_issue",
+  "type": "connector-event",
+  "config": {
+    "connector_type": "atlassian",
+    "resource_id": "5b7e1c2a-9d3f-4e8b-a1c6-2f4d6e8a0b1c",
+    "options": {
+      "events": ["jira:issue_created"],
+      "jql": "project = SUP AND issuetype = Bug"
+    }
+  },
+  "input": {
+    "key": { "$expr": "event.json.issue.key" },
+    "summary": { "$expr": "event.json.issue.fields.summary" }
+  }
+}
+```
+
+`event.json` is Jira's webhook body: `issue`, `user`, `webhookEvent`, `timestamp`, and `changelog` for updates.
+
+- Triggers work when Jira or Jira Service Management is set to **Read** or **Read & write**. Both levels include the `manage:jira-webhook` scope.
+- Each published trigger registers one Jira webhook. Atlassian allows 5 webhooks per app for each user on a site, so a connection supports at most 5 Atlassian triggers across all workflows.
+- Jira webhooks expire after 30 days. Major refreshes them, so you do nothing.
+
 ## Troubleshooting
 
 | Problem | Cause and fix |

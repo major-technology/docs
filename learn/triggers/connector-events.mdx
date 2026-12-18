@@ -14,7 +14,7 @@ A connector event trigger starts a [workflow](/learn/workflows/overview) when on
 
 ## Supported connectors
 
-Events are available for Slack, Stripe, GitHub, Gmail, Outlook Mail, Outlook Calendar, Google Calendar, Google Drive, Attio, and Linear, as well as many other connectors from the [connector catalog](/reference/connectors/overview). For example:
+Events are available for Slack, Stripe, GitHub, Gmail, Outlook Mail, Outlook Calendar, Google Calendar, Google Drive, Attio, Linear, and Atlassian (Jira), as well as many other connectors from the [connector catalog](/reference/connectors/overview). For example:
 
 | Connector | Example events |
 | --- | --- |
@@ -26,6 +26,7 @@ Events are available for Slack, Stripe, GitHub, Gmail, Outlook Mail, Outlook Cal
 | Outlook Calendar | `event.changed` (created, updated, or deleted) on one calendar |
 | Google Drive | File changed |
 | Linear | `issue.create`, `issue.update`, `comment.create`, `project_update.create`, `cycle.remove` |
+| Atlassian (Jira) | `jira:issue_created`, `jira:issue_updated`, `jira:issue_deleted`, filtered by JQL ([setup](/reference/connectors/atlassian#workflow-triggers)) |
 
 The connector must already be connected and configured in your organization. Ask the [Platform Agent](/build/platform-agent) which events a connector supports and what their payloads contain; it looks them up rather than guessing.
 
@@ -86,6 +87,7 @@ If the secret in GitHub doesn't match the one saved in Major, deliveries are dro
 | `config.options.includeAppMessages` | No | Slack (Personal) only. Include messages posted by apps and bots, which are excluded by default. In the editor this is **Include app messages**. |
 | `config.options.includeBotMessages` | No | Slack only. Include messages from bots and apps, which are excluded by default. |
 | `config.options.calendarId` | No | Google Calendar and Outlook Calendar only. The calendar to watch. For Google Calendar, `primary` or a calendar id. For Outlook Calendar, a calendar id; leave it out to watch the account's default calendar. |
+| `config.options.jql` | Atlassian | Atlassian only, and required there. The JQL that Jira matches issues against, such as `project = SUP`. |
 | `input` | No | A projection that picks or reshapes the event into the workflow's input. |
 
 In the workflow editor, add a trigger, choose **Connector event**, pick the connected connector, and select events from the list. Some catalog connectors take one event per trigger and show extra **Event options** for it. For Outlook Calendar, a **Calendar** dropdown lists the account's calendars; leave it on **Default calendar** to follow the account's default.
